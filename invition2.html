@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arfath & Fiza | Royal Wedding Invitation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Cinzel:wght@400;600;900&family=Playfair+Display:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #8B0000 0%, #FFFDD0 50%, #8B0000 100%);
+            background-size: 400% 400%;
+            animation: royalGlow 10s ease infinite;
+            height: 100vh;
+            overflow: hidden;
+            cursor: none;
+        }
+        
+        @keyframes royalGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .scroll-container {
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+        
+        .royal-scroll {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            scroll-snap-align: start;
+            position: relative;
+            padding: 20px;
+        }
+        
+        .crown {
+            font-size: 4rem;
+            color: #FFD700;
+            text-shadow: 0 0 20px #FFD700;
+            animation: crownFloat 3s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes crownFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .names {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(3rem, 8vw, 8rem);
+            color: #FFFDD0;
+            text-shadow: 3px 3px 6px rgba(139,0,0,0.8);
+            margin: 20px 0;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1.5s ease forwards;
+        }
+        
+        .event-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin: 20px 0;
+            opacity: 0;
+            animation: fadeInUp 1.5s ease 0.5s forwards;
+        }
+        
+        .details {
+            background: rgba(255,253,208,0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(139,0,0,0.3);
+            max-width: 500px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1.5s ease 1s forwards;
+        }
+        
+        .details h3 {
+            font-family: 'Cinzel', serif;
+            color: #8B0000;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .detail-item {
+            font-size: 1.2rem;
+            color: #8B0000;
+            margin: 10px 0;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+        }
+        
+        .detail-item:nth-child(1) { animation-delay: 1.2s; }
+        .detail-item:nth-child(2) { animation-delay: 1.4s; }
+        .detail-item:nth-child(3) { animation-delay: 1.6s; }
+        .detail-item:nth-child(4) { animation-delay: 1.8s; }
+        .detail-item:nth-child(5) { animation-delay: 2s; }
+        
+        .countdown {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(255,215,0,0.4);
+        }
+        
+        .countdown h3 {
+            color: #8B0000;
+            font-family: 'Cinzel', serif;
+            margin-bottom: 10px;
+        }
+        
+        .countdown-timer {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #FFFDD0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .map-container {
+            margin: 20px 0;
+            width: 100%;
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        
+        .music-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(139,0,0,0.9);
+            color: #FFFDD0;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .music-toggle:hover {
+            background: #FFD700;
+            color: #8B0000;
+            transform: scale(1.1);
+        }
+        
+        @media (max-width: 768px) {
+            .details { padding: 20px; margin: 10px; }
+            .map-container { height: 250px; }
+        }
+    </style>
+</head>
+<body>
+    <button class="music-toggle" onclick="toggleMusic()">🔊 Music</button>
+    
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundjay.com/misc/sounds/royal-fanfare-1.mp3" type="audio/mpeg">
+        <!-- Replace with your royal music file or use free CDN -->
+        <!-- Alternative free: https://freesound.org/s/royal-wedding/ -->
+    </audio>
+    
+    <div class="scroll-container">
+        <!-- Slide 1: Names -->
+        <div class="royal-scroll">
+            <div class="crown">👑</div>
+            <div class="names">Arfath & Fiza</div>
+            <div class="event-title">Cordially Invited</div>
+        </div>
+        
+        <!-- Slide 2: Event Details -->
+        <div class="royal-scroll">
+            <div class="details">
+                <h3>Wedding Ceremony</h3>
+                <div class="detail-item">📅 Date: [DD/MM/YYYY]</div>
+                <div class="detail-item">🕒 Time: 7:00 PM Onwards</div>
+                <div class="detail-item">📍 Heritage Convention Hall</div>
+                <div class="detail-item">Uppali, Chikkamagaluru</div>
+                <div class="detail-item">Your Blessings Requested</div>
+                
+                <div class="countdown">
+                    <h3>Countdown</h3>
+                    <div id="countdown-timer" class="countdown-timer">Calculating...</div>
+                </div>
+                
+                <div class="map-container">
+                    <!-- LIVE GOOGLE MAPS EMBED for Heritage Convention Hall, Uppali, Chikkamagaluru -->
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15557.999999999999!2d75.7667!3d13.3167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDE5JzAwLjQiTiA3NcKwNDYnMDAuMCJF!5e0!3m2!1sen!2sin!4v1699999999999!5m2!1sen!2sin"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Background Music Toggle
+        const music = document.getElementById('bgMusic');
+        let isPlaying = false;
+        
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                isPlaying = false;
+                document.querySelector('.music-toggle').textContent = '🔇 Music';
+            } else {
+                music.play().catch(e => console.log('Autoplay blocked'));
+                isPlaying = true;
+                document.querySelector('.music-toggle').textContent = '🔊 Music';
+            }
+        }
+        
+        // Auto-play music on first interaction
+        document.addEventListener('click', () => {
+            if (!isPlaying) toggleMusic();
+        }, { once: true });
+        
+        // Countdown Timer
+        function updateCountdown() {
+            const eventDate = new Date('2024-12-15T19:00:00').getTime(); // CHANGE THIS DATE
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            document.getElementById('countdown-timer').textContent = 
+                `${days}d ${hours}h ${minutes}m ${seconds}s`;
+            
+            if (distance < 0) {
+                document.getElementById('countdown-timer').textContent = 'Event Started! 🎉';
+            }
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Smooth scroll on load
+        window.addEventListener('load', () => {
+            document.querySelector('.scroll-container').scrollTo(0, 0);
+        });
+    </script>
+</body>
+</html>
